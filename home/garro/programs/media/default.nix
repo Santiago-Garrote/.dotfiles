@@ -10,10 +10,8 @@ in
     zathura
   ];
 
-  # xdg-open's default for application/pdf resolves to Krita (registered via
-  # krita_pdf.desktop) since no explicit default is set — this bypasses that
-  # for pax/lazypax specifically, which read this var before ever falling
-  # back to xdg-open.
+  # pax/lazypax read this var before ever falling back to xdg-open, so it
+  # keeps zathura as their viewer independently of the xdg-open PDF default.
   home.sessionVariables.PAX_PDF_VIEWER = "zathura";
 
   xdg.mimeApps = {
