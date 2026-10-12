@@ -7,5 +7,6 @@
     krita
     signal-desktop
     prismlauncher
+    pdfcraft
   ];
 }

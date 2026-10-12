@@ -57,6 +57,7 @@
       overlays = [
         (final: _prev: {
           dseg = final.callPackage ./packages/dseg.nix { };
+          pdfcraft = final.callPackage ./packages/pdfcraft.nix { };
         })
         (_final: _prev: {
           inherit (unstablePkgs) signal-desktop;
@@ -71,7 +72,9 @@
       codebaseMemoryMcpPackage = codebaseMemoryMcp.packages.${system}.default;
     in
     {
-      packages.${system}.dseg = pkgs.dseg;
+      packages.${system} = {
+        inherit (pkgs) dseg pdfcraft;
+      };
 
       formatter.${system} = import ./flake/formatter.nix { inherit pkgs; };
 
