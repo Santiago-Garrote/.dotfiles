@@ -5,6 +5,7 @@
     vesktop
     inkscape
     krita
+    blender
     signal-desktop
     prismlauncher
     pdfcraft
