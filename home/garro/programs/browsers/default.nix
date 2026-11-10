@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 let
   browser = "firefox.desktop";
@@ -6,9 +6,7 @@ in
 {
   programs.firefox.enable = true;
 
-  home.packages = [ pkgs.google-chrome ];
-
-  # Chrome stays installed, but links, HTML files and xdg-open go to Firefox.
+  # Links, HTML files and xdg-open go to Firefox.
   xdg.mimeApps.defaultApplications = {
     "text/html" = browser;
     "application/xhtml+xml" = browser;
