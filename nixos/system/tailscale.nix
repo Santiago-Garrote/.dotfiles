@@ -1,10 +1,11 @@
 {
   services.tailscale.enable = true;
 
-  # With systemd-resolved enabled (dns.nix), Tailscale registers
-  # MagicDNS (*.ts.net) as a split-DNS route scoped to the tailscale0
-  # interface via resolved, instead of taking over all of /etc/resolv.conf.
-  # So *.ts.net names resolve through Tailscale while everything else still
-  # goes to the AdGuard Home / Cloudflare servers set in dns.nix.
-  services.tailscale.extraSetFlags = [ "--accept-dns=true" ];
+  # DNS stays the network's own: without this, tailscaled would take over
+  # /etc/resolv.conf with MagicDNS (its default is --accept-dns=true).
+  services.tailscale.extraSetFlags = [ "--accept-dns=false" ];
+
+  # Without MagicDNS the tailnet names don't resolve; the home server's is pinned
+  # here (its Tailscale IP is stable) so its HTTPS addresses work from this laptop.
+  networking.hosts."100.92.186.32" = [ "nixos.tail70aa47.ts.net" ];
 }
