@@ -3,6 +3,7 @@
     ./boot.nix
     ./flatpak.nix
     ./fonts.nix
+    ./gamemode.nix
     ./graphics.nix
     ./greetd.nix
     ./hyprland.nix
