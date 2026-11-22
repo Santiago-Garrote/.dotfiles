@@ -15,6 +15,7 @@
     ./security.nix
     ./ssh.nix
     ./state-version.nix
+    ./steam.nix
     ./tailscale.nix
     ./users.nix
   ];
