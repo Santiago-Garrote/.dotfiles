@@ -11,4 +11,7 @@
   # This laptop's own name points at loopback, so services it hosts over HTTPS with
   # its Tailscale cert (e.g. ODK Central in data-collector) are reachable locally too.
   networking.hosts."127.0.0.1" = [ "laptop.tail70aa47.ts.net" ];
+
+  # ODK Central (data-collector) for field devices on the tailnet only, not the LAN.
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 8443 ];
 }
