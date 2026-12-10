@@ -3,9 +3,8 @@
 The laptop schematic SVGs are kept as design assets in `assets/system_widget`.
 They are not mounted in the active Quickshell desktop layout.
 
-The current Quickshell desktop layout only shows status widgets that mirror the
-same high-level information Waybar exposes: workspace, time, network, and
-battery.
+The current Quickshell desktop console draws its own ASCII hull schematic
+instead (see `docs/quickshell-widgets.md`).
 
 ## Source Assets
 
