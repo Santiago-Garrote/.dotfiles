@@ -28,12 +28,32 @@ in
         }
       ];
 
+      # Access-restricted console: a diamond lock glyph, the warning, a
+      # seven-segment clock and a CODE> prompt, stacked on the center line.
+      shape = [
+        {
+          monitor = "eDP-1";
+
+          size = "56, 56";
+          rotate = 45;
+          position = "0, 215";
+
+          color = rgba colors.background "00";
+          border_size = 2;
+          border_color = rgb colors.accent;
+          rounding = theme.geometry.radius;
+
+          halign = "center";
+          valign = "center";
+        }
+      ];
+
       "input-field" = [
         {
           monitor = "eDP-1";
 
-          size = "320, 52";
-          position = "0, -80";
+          size = "340, 40";
+          position = "0, -75";
 
           halign = "center";
           valign = "center";
@@ -47,17 +67,17 @@ in
 
           fade_on_empty = false;
 
-          inner_color = rgba theme.colors.surface "E6";
+          inner_color = rgba theme.colors.background "E6";
           outer_color = rgb theme.colors.accent;
-          font_color = rgb theme.colors.foreground;
+          font_color = rgb theme.colors.accent;
 
           check_color = rgb theme.colors.success;
           fail_color = rgb theme.colors.error;
           capslock_color = rgb theme.colors.warning;
 
-          placeholder_text = "AUTHENTICATE_";
+          placeholder_text = "CODE&gt; _";
           check_text = "VERIFYING_";
-          fail_text = "$FAIL // ATTEMPT $ATTEMPTS";
+          fail_text = "ACCESS DENIED // ATTEMPT $ATTEMPTS";
 
           font_family = theme.typography.monospace;
         }
@@ -80,13 +100,14 @@ in
         {
           monitor = "eDP-1";
 
-          text = "$TIME";
-          color = rgb theme.colors.foreground;
+          # Nerd Font lock glyph, centered inside the diamond shape.
+          text = "";
+          color = rgb theme.colors.accent;
 
-          font_size = 64;
+          font_size = 18;
           font_family = theme.typography.monospace;
 
-          position = "0, 75";
+          position = "0, 215";
           halign = "center";
           valign = "center";
         }
@@ -94,13 +115,69 @@ in
         {
           monitor = "eDP-1";
 
-          text = "$USER";
-          color = rgb theme.colors.muted;
+          text = "ACCESS RESTRICTED";
+          color = rgb theme.colors.accent;
 
-          font_size = 14;
+          font_size = 22;
           font_family = theme.typography.monospace;
 
-          position = "0, 18";
+          position = "0, 145";
+          halign = "center";
+          valign = "center";
+        }
+
+        {
+          monitor = "eDP-1";
+
+          text = "CREW AUTHORIZATION REQUIRED TO RESUME SESSION // $USER";
+          color = rgb theme.colors.muted;
+
+          font_size = 11;
+          font_family = theme.typography.monospace;
+
+          position = "0, 112";
+          halign = "center";
+          valign = "center";
+        }
+
+        {
+          monitor = "eDP-1";
+
+          text = "$TIME";
+          color = rgb theme.colors.accent;
+
+          font_size = 46;
+          font_family = theme.typography.display;
+
+          position = "0, 40";
+          halign = "center";
+          valign = "center";
+        }
+
+        {
+          monitor = "eDP-1";
+
+          text = ''cmd[update:60000] date +"%a %b %d %Y" | tr '[:lower:]' '[:upper:]' '';
+          color = rgb theme.colors.muted;
+
+          font_size = 11;
+          font_family = theme.typography.monospace;
+
+          position = "0, -15";
+          halign = "center";
+          valign = "center";
+        }
+
+        {
+          monitor = "eDP-1";
+
+          text = "AWAITING INPUT // ENTER TO AUTHORIZE";
+          color = rgb theme.colors.muted;
+
+          font_size = 11;
+          font_family = theme.typography.monospace;
+
+          position = "0, -125";
           halign = "center";
           valign = "center";
         }
