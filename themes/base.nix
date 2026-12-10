@@ -1,7 +1,9 @@
 {
   typography = {
     interface = "IBM Plex Mono Nerd";
-    monospace = "IBM Plex Mono Nerd";
+    # Must be an installed fontconfig family: an unknown name silently falls
+    # back to a proportional font, which breaks terminals and the ASCII grid.
+    monospace = "BlexMono Nerd Font Mono";
     display = "DSEG7 Classic";
 
     sizes = {
