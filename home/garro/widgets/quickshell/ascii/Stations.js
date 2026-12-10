@@ -188,24 +188,22 @@ function snd(g, d) {
 const renderers = { SYS: sys, NAV: nav, COMMS: comms, PWR: pwr, SND: snd };
 
 // Rows reserved at the bottom of the panel for the clock and key strip.
-const FOOTER_ROWS = 9;
+const FOOTER_ROWS = 8;
 
 // BCD binary clock: one column of bits per decimal digit (HH MM SS), most
 // significant bit on top. Tens digits only need as many bits as their
 // maximum value (2 for hours, 3 for minutes/seconds).
 function chronometer(g, y, d) {
 	const t = d.clock;
-	A.box(g, 0, y, g.cols, 7, "CHRONOMETER");
-	A.put(g, 2, y + 1, "SECTOR " + A.pad(d.focusedSector), "muted");
+	A.box(g, 0, y, g.cols, 6, "CHRONOMETER");
 
 	const digits = [
 		{ value: Math.floor(t.hours / 10), bits: 2 }, { value: t.hours % 10, bits: 4 },
 		{ value: Math.floor(t.minutes / 10), bits: 3 }, { value: t.minutes % 10, bits: 4 },
 		{ value: Math.floor(t.seconds / 10), bits: 3 }, { value: t.seconds % 10, bits: 4 }
 	];
-	const left = 16;
-	["HRS", "MIN", "SEC"].forEach((label, i) => A.put(g, left + i * 16 + 3, y + 1, label, "accent"));
-	["8", "4", "2", "1"].forEach((weight, r) => A.put(g, left - 3, y + 2 + r, weight, "muted"));
+	// Three pairs of 5-wide columns, 16 apart: 43 characters, centered.
+	const left = Math.floor((g.cols - 43) / 2);
 
 	digits.forEach((digit, i) => {
 		const x = left + Math.floor(i / 2) * 16 + (i % 2) * 6;
@@ -214,7 +212,7 @@ function chronometer(g, y, d) {
 			if (bit >= digit.bits)
 				continue;
 			const set = (digit.value >> bit & 1) === 1;
-			A.put(g, x, y + 2 + r, set ? "[###]" : "[...]", set ? "accent" : "muted");
+			A.put(g, x, y + 1 + r, set ? "[###]" : "[...]", set ? "accent" : "muted");
 		}
 	});
 }

@@ -14,8 +14,8 @@ flicker).
   workspace. The station panel is on the left and the crew terminal (a real
   shell through KvitTerm) fills the rest. The panel's footer is always the
   same on every station: a BCD binary chronometer (one column of bits per
-  digit of HH:MM:SS, plus the current workspace) and the function-key strip,
-  with the active key in inverse video.
+  digit of HH:MM:SS, bits only, with no decimal readout or labels) and the
+  function-key strip, with the active key in inverse video.
 - **Launcher** (`layout/Launcher.qml`): an overlay ring with two levels. The
   first level shows groups derived from `.desktop` categories, the second the
   programs in the chosen group. Typing searches every program directly.
