@@ -60,7 +60,7 @@
           pdfcraft = final.callPackage ./packages/pdfcraft.nix { };
         })
         (_final: _prev: {
-          inherit (unstablePkgs) signal-desktop;
+          inherit (unstablePkgs) signal-desktop vesktop;
         })
       ];
       pkgs = import nixpkgs {
