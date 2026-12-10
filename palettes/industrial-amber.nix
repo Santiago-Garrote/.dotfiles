@@ -1,5 +1,5 @@
 {
-  neutral950 = "16181a";
+  neutral950 = "0e0f10";
   neutral900 = "202326";
   neutral700 = "3a3d3f";
   neutral500 = "817d74";

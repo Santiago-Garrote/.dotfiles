@@ -175,7 +175,7 @@ The theme system must have a single source of truth.
 
 The current primary palette is Industrial Amber:
 
-* Background: `#16181A`
+* Background: `#0E0F10`
 * Surface: `#202326`
 * Border: `#3A3D3F`
 * Foreground: `#C9C3B6`
