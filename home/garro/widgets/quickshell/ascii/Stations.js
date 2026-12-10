@@ -188,16 +188,14 @@ function snd(g, d) {
 const renderers = { SYS: sys, NAV: nav, COMMS: comms, PWR: pwr, SND: snd };
 
 // Rows reserved at the bottom of the panel for the clock and key strip.
-const FOOTER_ROWS = 10;
+const FOOTER_ROWS = 9;
 
 // BCD binary clock: one column of bits per decimal digit (HH MM SS), most
 // significant bit on top. Tens digits only need as many bits as their
 // maximum value (2 for hours, 3 for minutes/seconds).
 function chronometer(g, y, d) {
 	const t = d.clock;
-	const time = A.pad(t.hours) + ":" + A.pad(t.minutes) + ":" + A.pad(t.seconds);
-	A.box(g, 0, y, g.cols, 8, "CHRONOMETER");
-	A.put(g, g.cols - time.length - 4, y, " " + time + " ", "accent");
+	A.box(g, 0, y, g.cols, 7, "CHRONOMETER");
 	A.put(g, 2, y + 1, "SECTOR " + A.pad(d.focusedSector), "muted");
 
 	const digits = [
@@ -218,7 +216,6 @@ function chronometer(g, y, d) {
 			const set = (digit.value >> bit & 1) === 1;
 			A.put(g, x, y + 2 + r, set ? "[###]" : "[...]", set ? "accent" : "muted");
 		}
-		A.put(g, x + 2, y + 6, String(digit.value), "");
 	});
 }
 
