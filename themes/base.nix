@@ -30,6 +30,16 @@
     widgetFadeMs = 120;
   };
 
+  # CRT treatment for the ship console surfaces (bar, desktop, launcher).
+  effects = {
+    scanlineOpacity = 0.12;
+    scanlineSpacing = 3;
+    vignetteOpacity = 0.55;
+    glowBlur = 0.45;
+    glowOpacity = 0.7;
+    flicker = true;
+  };
+
   opacity = {
     widgetVisible = 1.0;
     widgetHidden = 0.0;

@@ -50,5 +50,14 @@ pkgs.writeText "Theme.qml" ''
       readonly property bool enabled: ${if theme.motion.enabled then "true" else "false"}
       readonly property int widgetFadeMs: ${toString theme.motion.widgetFadeMs}
     }
+
+    readonly property QtObject effects: QtObject {
+      readonly property real scanlineOpacity: ${toString theme.effects.scanlineOpacity}
+      readonly property int scanlineSpacing: ${toString theme.effects.scanlineSpacing}
+      readonly property real vignetteOpacity: ${toString theme.effects.vignetteOpacity}
+      readonly property real glowBlur: ${toString theme.effects.glowBlur}
+      readonly property real glowOpacity: ${toString theme.effects.glowOpacity}
+      readonly property bool flicker: ${if theme.effects.flicker then "true" else "false"}
+    }
   }
 ''
