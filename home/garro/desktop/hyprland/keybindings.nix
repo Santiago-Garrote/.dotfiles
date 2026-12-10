@@ -4,7 +4,8 @@
   ----------------------
 
   local terminal = "kitty"
-  local menu = "hyprlauncher"
+  -- Program select ring (Quickshell launcher, see widgets/quickshell/layout/Launcher.qml)
+  local menu = "quickshell ipc call ship toggleLauncher"
 
   ---------------------
   ---- KEYBINDINGS ----
