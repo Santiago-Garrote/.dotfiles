@@ -35,12 +35,12 @@ Scope {
 
 	Timer {
 		interval: 2000
-		running: true
+		running: root.active
 		repeat: true
 		triggeredOnStart: true
 		onTriggered: {
 			statFile.reload();
-			if (root.active && !frequencyProcess.running)
+			if (!frequencyProcess.running)
 				frequencyProcess.running = true;
 		}
 	}

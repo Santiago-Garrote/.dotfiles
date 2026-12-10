@@ -3,7 +3,8 @@ import Quickshell.Hyprland._Ipc
 import "../ascii/Stations.js" as Stations
 import "../components"
 
-// Left-hand console panel: renders the active station as an ASCII grid.
+// Left-hand console panel: renders the active station as an ASCII grid, with
+// the binary chronometer and function-key strip as a fixed footer.
 //
 // Data flow: telemetry services -> snapshot() (plain object) ->
 // Stations.render() (pure JS) -> rich text. Rendering runs on a timer only
@@ -43,8 +44,13 @@ Item {
 		const sectorList = sectors();
 		const focusedSector = focused ? focused.id : 1;
 		const current = sectorList.find(sector => sector.id === focusedSector);
+		const now = new Date();
 		return {
 			designation: root.ship.designation,
+			station: root.ship.station,
+			wide: root.ship.wide,
+			keys: root.ship.functionKeys,
+			clock: { hours: now.getHours(), minutes: now.getMinutes(), seconds: now.getSeconds() },
 			cpu: { percent: t.cpu.percent, frequencyMhz: t.cpu.frequencyMhz, history: t.cpu.history },
 			gpu: { available: t.gpu.available, percent: t.gpu.percent },
 			memory: { percent: t.memory.percent, usedGiB: t.memory.usedGiB, swapPercent: t.memory.swapPercent, swapTotalGiB: t.memory.swapTotalGiB },

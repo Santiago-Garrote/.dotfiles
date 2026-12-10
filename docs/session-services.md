@@ -7,8 +7,8 @@ This repository avoids starting the same desktop process from multiple places.
 - Hyprland owns compositor configuration, environment variables, window rules,
   and keybindings.
 - Quickshell is started by its Home Manager user service
-  (`home/garro/desktop/quickshell/service.nix`). It provides the bar, the
-  desktop console and the launcher. There is no Waybar or hyprlauncher.
+  (`home/garro/desktop/quickshell/service.nix`). It provides the desktop
+  console and the launcher. There is no top bar, Waybar or hyprlauncher.
 - Hyprpaper and Hypridle are started by their Home Manager service modules.
 - Mako is configured by Home Manager and started through DBus activation when a
   notification service is requested.

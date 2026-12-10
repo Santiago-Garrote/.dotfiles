@@ -187,8 +187,61 @@ function snd(g, d) {
 
 const renderers = { SYS: sys, NAV: nav, COMMS: comms, PWR: pwr, SND: snd };
 
+// Rows reserved at the bottom of the panel for the clock and key strip.
+const FOOTER_ROWS = 10;
+
+// BCD binary clock: one column of bits per decimal digit (HH MM SS), most
+// significant bit on top. Tens digits only need as many bits as their
+// maximum value (2 for hours, 3 for minutes/seconds).
+function chronometer(g, y, d) {
+	const t = d.clock;
+	const time = A.pad(t.hours) + ":" + A.pad(t.minutes) + ":" + A.pad(t.seconds);
+	A.box(g, 0, y, g.cols, 8, "CHRONOMETER");
+	A.put(g, g.cols - time.length - 4, y, " " + time + " ", "accent");
+	A.put(g, 2, y + 1, "SECTOR " + A.pad(d.focusedSector), "muted");
+
+	const digits = [
+		{ value: Math.floor(t.hours / 10), bits: 2 }, { value: t.hours % 10, bits: 4 },
+		{ value: Math.floor(t.minutes / 10), bits: 3 }, { value: t.minutes % 10, bits: 4 },
+		{ value: Math.floor(t.seconds / 10), bits: 3 }, { value: t.seconds % 10, bits: 4 }
+	];
+	const left = 16;
+	["HRS", "MIN", "SEC"].forEach((label, i) => A.put(g, left + i * 16 + 3, y + 1, label, "accent"));
+	["8", "4", "2", "1"].forEach((weight, r) => A.put(g, left - 3, y + 2 + r, weight, "muted"));
+
+	digits.forEach((digit, i) => {
+		const x = left + Math.floor(i / 2) * 16 + (i % 2) * 6;
+		for (let r = 0; r < 4; r++) {
+			const bit = 3 - r;
+			if (bit >= digit.bits)
+				continue;
+			const set = (digit.value >> bit & 1) === 1;
+			A.put(g, x, y + 2 + r, set ? "[###]" : "[...]", set ? "accent" : "muted");
+		}
+		A.put(g, x + 2, y + 6, String(digit.value), "");
+	});
+}
+
+// Function-key strip: the console's controls, active ones in inverse video.
+function keyStrip(g, y, d) {
+	let x = 0;
+	for (const key of d.keys) {
+		const active = key.name === "WIDE" ? d.wide : key.name === d.station && !d.wide;
+		const text = key.label + " " + key.name;
+		A.put(g, x, y, text, active ? "inverse" : "muted");
+		x += text.length + 1;
+	}
+}
+
 function render(station, snapshot, cols, rows, colors) {
 	const g = A.grid(cols, rows);
-	(renderers[station] || sys)(g, snapshot);
+	// The station sees a view of the grid without the footer rows, so list
+	// lengths and graphs size themselves to the space actually available.
+	const view = { cols: cols, rows: Math.max(0, rows - FOOTER_ROWS), cells: g.cells };
+	(renderers[station] || sys)(view, snapshot);
+	if (rows >= FOOTER_ROWS) {
+		chronometer(g, rows - FOOTER_ROWS + 1, snapshot);
+		keyStrip(g, rows - 1, snapshot);
+	}
 	return A.toHtml(g, colors);
 }

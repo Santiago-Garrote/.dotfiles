@@ -1,11 +1,11 @@
 import QtQuick
 import Quickshell
 
-// One shared instance of every data source, so the bar and the desktop read
-// the same samples instead of each polling the system on their own.
+// One shared instance of every data source, so the console panel and any
+// future consumer read the same samples instead of each polling on its own.
 //
-// `detailed` gates the sources only the desktop station panel shows; the
-// bar's readouts (CPU, memory, network, power) always run.
+// `detailed` is true while the console is on screen; every source stops
+// polling while it is hidden, so nothing runs behind your windows.
 Scope {
 	id: root
 
@@ -15,18 +15,24 @@ Scope {
 	readonly property CpuSource cpu: CpuSource {
 		active: root.detailed
 	}
-	readonly property MemorySource memory: MemorySource {}
+	readonly property MemorySource memory: MemorySource {
+		active: root.detailed
+	}
 	readonly property GpuSource gpu: GpuSource {
 		active: root.detailed
 	}
 	readonly property ThermalSource thermal: ThermalSource {
 		active: root.detailed
 	}
-	readonly property PowerSource power: PowerSource {}
+	readonly property PowerSource power: PowerSource {
+		active: root.detailed
+	}
 	readonly property StorageSource storage: StorageSource {
 		active: root.detailed
 	}
-	readonly property NetworkSource network: NetworkSource {}
+	readonly property NetworkSource network: NetworkSource {
+		active: root.detailed
+	}
 	readonly property TailnetSource tailnet: TailnetSource {
 		active: root.detailed
 	}

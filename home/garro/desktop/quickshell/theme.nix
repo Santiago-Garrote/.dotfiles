@@ -37,10 +37,6 @@ pkgs.writeText "Theme.qml" ''
       readonly property int clockDigit: ${toString theme.typography.sizes.clockDigit}
     }
 
-    readonly property QtObject sizes: QtObject {
-      readonly property int barHeight: 30
-    }
-
     readonly property QtObject opacity: QtObject {
       readonly property real widgetVisible: ${toString theme.opacity.widgetVisible}
       readonly property real widgetHidden: ${toString theme.opacity.widgetHidden}

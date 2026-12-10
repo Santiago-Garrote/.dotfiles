@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// UI state shared by the bar, desktop console and launcher, plus the IPC
+// UI state shared by the desktop console and launcher, plus the IPC
 // surface that Hyprland keybindings and the `ship` command use:
 //
 //   quickshell ipc call ship station nav
@@ -19,7 +19,7 @@ Scope {
 	property bool wide: false
 	property bool launcherOpen: false
 
-	// Function-key map shared by the bar labels and the terminal key handler.
+	// Function-key map shared by the panel key strip and the terminal key handler.
 	readonly property var functionKeys: [
 		{ key: Qt.Key_F4, label: "F4", name: "SYS" },
 		{ key: Qt.Key_F5, label: "F5", name: "NAV" },

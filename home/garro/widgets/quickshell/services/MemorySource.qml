@@ -6,6 +6,8 @@ import Quickshell.Io
 Scope {
 	id: root
 
+	property bool active: true
+
 	property int percent: 0
 	property real usedGiB: 0
 	property real totalGiB: 0
@@ -35,7 +37,7 @@ Scope {
 
 	Timer {
 		interval: 5000
-		running: true
+		running: root.active
 		repeat: true
 		triggeredOnStart: true
 		onTriggered: memoryFile.reload()

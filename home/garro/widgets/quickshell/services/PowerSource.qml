@@ -8,6 +8,8 @@ import Quickshell.Io
 Scope {
 	id: root
 
+	property bool active: true
+
 	property string batteryName: "BAT0"
 
 	property bool present: false
@@ -54,7 +56,7 @@ Scope {
 
 	Timer {
 		interval: 10000
-		running: true
+		running: root.active
 		repeat: true
 		triggeredOnStart: true
 		onTriggered: if (!powerProcess.running) powerProcess.running = true

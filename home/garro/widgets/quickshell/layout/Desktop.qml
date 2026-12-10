@@ -26,9 +26,6 @@ Scope {
 		shown: root.widgetsVisible
 		placement: "fill"
 		margin: root.theme.spacing.gapOuter
-		// The bar reserves this strip as an exclusive zone, but WidgetWindow
-		// ignores exclusive zones (ExclusionMode.Ignore), so clear it here.
-		insetTop: root.theme.sizes.barHeight
 		keyboardFocusable: true
 
 		Item {

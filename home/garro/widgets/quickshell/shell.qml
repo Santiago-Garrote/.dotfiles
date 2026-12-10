@@ -21,12 +21,6 @@ Scope {
 		audioMetering: desktop.widgetsVisible && ship.station === "SND" && !ship.wide
 	}
 
-	Bar {
-		theme: theme
-		ship: ship
-		telemetry: telemetry
-	}
-
 	Desktop {
 		id: desktop
 

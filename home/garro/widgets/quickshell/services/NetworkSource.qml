@@ -6,6 +6,8 @@ import Quickshell.Io
 Scope {
 	id: root
 
+	property bool active: true
+
 	property int historyLength: 56
 
 	property string device: ""
@@ -70,7 +72,7 @@ Scope {
 
 	Timer {
 		interval: 10000
-		running: true
+		running: root.active
 		repeat: true
 		triggeredOnStart: true
 		onTriggered: if (!linkProcess.running) linkProcess.running = true
@@ -78,7 +80,7 @@ Scope {
 
 	Timer {
 		interval: 2000
-		running: true
+		running: root.active
 		repeat: true
 		onTriggered: trafficFile.reload()
 	}
