@@ -13,6 +13,7 @@
     ./networking.nix
     ./nix.nix
     ./nixpkgs.nix
+    ./podman.nix
     ./security.nix
     ./ssh.nix
     ./state-version.nix
