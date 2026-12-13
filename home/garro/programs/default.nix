@@ -3,7 +3,6 @@
   theme,
   umuPackage,
   claudeCodePackage,
-  codebaseMemoryMcpPackage,
   ...
 }:
 
@@ -23,6 +22,6 @@
     ./obs-studio
     ./ssh
     (import ./wlogout { inherit pkgs theme; })
-    (import ./agents { inherit claudeCodePackage codebaseMemoryMcpPackage; })
+    (import ./agents { inherit pkgs claudeCodePackage; })
   ];
 }

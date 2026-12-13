@@ -28,11 +28,6 @@
       url = "github:ryoppippi/nix-claude-code";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    codebaseMemoryMcp = {
-      url = "github:DeusData/codebase-memory-mcp";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -43,7 +38,6 @@
       nixvim,
       umu,
       claudeCode,
-      codebaseMemoryMcp,
       ...
     }:
     let
@@ -69,7 +63,6 @@
 
       umuPackage = umu.packages.${system}.default;
       claudeCodePackage = claudeCode.packages.${system}.default;
-      codebaseMemoryMcpPackage = codebaseMemoryMcp.packages.${system}.default;
     in
     {
       packages.${system} = {
@@ -104,7 +97,6 @@
             home-manager.users.garro = import ./home/garro {
               inherit umuPackage;
               inherit claudeCodePackage;
-              inherit codebaseMemoryMcpPackage;
             };
           }
         ];

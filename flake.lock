@@ -20,26 +20,6 @@
         "type": "github"
       }
     },
-    "codebaseMemoryMcp": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1790039048,
-        "narHash": "sha256-NTZUeKh4Yv0o4utiB3q4LZX7+1Xz9Fbb0erf5Kt8O4o=",
-        "owner": "DeusData",
-        "repo": "codebase-memory-mcp",
-        "rev": "e783f73d752f83b689451e3a7e48061cda1202f7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "DeusData",
-        "repo": "codebase-memory-mcp",
-        "type": "github"
-      }
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -140,7 +120,6 @@
     "root": {
       "inputs": {
         "claudeCode": "claudeCode",
-        "codebaseMemoryMcp": "codebaseMemoryMcp",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
