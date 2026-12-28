@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Manage the one master age key that unlocks every secret in this repository.
+#
+#   scripts/bootstrap init           create the key, protect it with a passphrase
+#   scripts/bootstrap [restore]      on a new machine: ask the passphrase, restore the key
+#   scripts/bootstrap add NAME FILE  encrypt FILE to secrets/NAME.age
+#
+# The key is committed only in encrypted form (secrets/master.key.age). The
+# repository is public: use a strong passphrase. Leave it empty at the prompt
+# to have age generate one.
+set -euo pipefail
+
+if ! command -v age >/dev/null; then
+  exec nix shell nixpkgs#age -c "$0" "$@"
+fi
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+secrets="$root/secrets"
+key="${AGE_KEY_FILE:-$HOME/.config/age/key.txt}"
+vault="$secrets/master.key.age"
+recipients="$secrets/master.pub"
+
+install_key() {
+  mkdir -p "$(dirname "$key")"
+  (umask 077 && cat >"$key")
+  age-keygen -y "$key" >"$(dirname "$key")/key.pub"
+}
+
+cmd="${1:-restore}"
+case "$cmd" in
+  init)
+    [ ! -e "$vault" ] || { echo "$vault already exists; refusing to overwrite the master key" >&2; exit 1; }
+    [ ! -e "$key" ] || { echo "$key already exists; refusing to overwrite it" >&2; exit 1; }
+    mkdir -p "$secrets"
+    tmp="$(mktemp)"
+    trap 'rm -f "$tmp"' EXIT
+    age-keygen -o "$tmp" 2>/dev/null
+    age-keygen -y "$tmp" >"$recipients"
+    echo "Choose the passphrase that will protect the master key."
+    age -p -o "$vault" "$tmp"
+    install_key <"$tmp"
+    echo "Created $vault and $recipients; commit both. Key installed at $key."
+    ;;
+  restore)
+    [ ! -e "$key" ] || { echo "$key already exists; nothing to do"; exit 0; }
+    [ -e "$vault" ] || { echo "$vault is missing; run '$0 init' first" >&2; exit 1; }
+    age -d "$vault" | install_key
+    echo "Key restored at $key. Now run: sudo nixos-rebuild switch --flake $root#laptop"
+    ;;
+  add)
+    name="${2:?usage: $0 add NAME FILE}"
+    file="${3:?usage: $0 add NAME FILE}"
+    [ -e "$recipients" ] || { echo "$recipients is missing; run '$0 init' first" >&2; exit 1; }
+    age -R "$recipients" -o "$secrets/$name.age" "$file"
+    echo "Wrote $secrets/$name.age. Add the name to home/garro/programs/secrets/default.nix if it is new."
+    ;;
+  *)
+    echo "usage: $0 [init|restore|add NAME FILE]" >&2
+    exit 2
+    ;;
+esac

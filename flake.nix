@@ -28,6 +28,12 @@
       url = "github:ryoppippi/nix-claude-code";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Decrypts the committed secrets/*.age files into the user session.
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -38,6 +44,7 @@
       nixvim,
       umu,
       claudeCode,
+      agenix,
       ...
     }:
     let
@@ -92,6 +99,7 @@
 
             home-manager.sharedModules = [
               nixvim.homeModules.nixvim
+              agenix.homeManagerModules.default
             ];
 
             home-manager.users.garro = import ./home/garro {

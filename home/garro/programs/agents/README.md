@@ -11,7 +11,10 @@ listed here is not part of the declared environment.
 | --- | --- | --- |
 | `claude` binary | `claude-code` flake input | The tool itself |
 | `diagram-design` plugin | `enabledPlugins` | Architecture and flow diagrams |
-| `context-alert.sh` Stop hook | `hooks/` | Warns when the context grows large |
+| `context-alert.sh` Stop hook | `hooks/` | Warns once per session when the context passes 200k tokens |
+| `no-coauthor.sh` PreToolUse hook | `hooks/` | Blocks commits, tags and PRs that carry Claude attribution; `attribution` is also blank |
+| `permissions.deny` | `default.nix` | No force-push or `--no-verify`; no reading of `.env`, `*.pem`, `~/.ssh`, `~/.secrets`, the age key |
+| `CLAUDE.md` | `CLAUDE.md` | User-level instructions, copied into every config dir (accounts replace `~/.claude`) |
 
 Plugins are installed by Claude Code at first launch; Nix only enables them.
 

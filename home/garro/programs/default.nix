@@ -20,6 +20,7 @@
     ./media
     ./neovim
     ./obs-studio
+    ./secrets
     ./ssh
     (import ./wlogout { inherit pkgs theme; })
     (import ./agents { inherit pkgs claudeCodePackage; })

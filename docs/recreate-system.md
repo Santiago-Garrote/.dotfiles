@@ -4,8 +4,10 @@ This document describes the steps needed to recreate Santiago's NixOS laptop
 from this repository.
 
 The repository is the source of truth for NixOS and Home Manager
-configuration. Secrets, SSH private keys, browser profiles, and other
-machine-local state are intentionally not stored here.
+configuration. Secrets and SSH private keys are stored here only encrypted,
+under `secrets/`, and unlock with one master age key whose passphrase is the
+only thing to remember (see step 7). Browser profiles and other machine-local
+state are intentionally not stored here.
 
 ## 1. Install NixOS
 
@@ -82,25 +84,37 @@ sudo nixos-rebuild switch --flake /home/garro/.dotfiles#laptop
 Home Manager is integrated as a NixOS module, so this command also applies the
 user configuration for `garro`.
 
-## 7. Restore SSH Identities
+## 7. Restore Secrets and SSH Identities
 
-SSH private keys are not stored in this repository.
+Secrets are committed encrypted (`secrets/*.age`) to one master age key. The key
+itself is committed as `secrets/master.key.age`, protected by a passphrase.
+Because this repository is public, that passphrase is the only protection: use a
+strong one.
 
-The current profile paths are:
-
-```text
-~/.ssh/id_ed25519
-~/.ssh/id_ed25519_austral
-```
-
-If the faculty key does not exist, create it manually:
+Cloning this repository over HTTPS needs no SSH key. After step 2 and before
+step 6, restore the master key:
 
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_austral -C "sgarrote@mail.austral.edu.ar"
+./scripts/bootstrap
 ```
 
-Register the corresponding `.pub` key with the required Git provider or
-faculty service.
+It asks for the passphrase and writes `~/.config/age/key.txt` (mode 600). The next
+`nixos-rebuild switch` then decrypts the SSH private keys into `~/.ssh/` and the
+other credentials into place through the agenix Home Manager module, so
+`git clone` over SSH works afterwards. Each project decrypts its own
+`secrets/*.age` with `direnv allow`.
+
+First-time setup, on the current machine only:
+
+```bash
+./scripts/bootstrap init                          # create key + passphrase
+./scripts/bootstrap add ssh-id_ed25519 ~/.ssh/id_ed25519
+```
+
+The names `add` accepts are listed in `home/garro/programs/secrets/default.nix`.
+A secret is only declared once its `.age` file exists. Add them one at a time
+and run a switch after the first, to confirm decryption works, before encrypting
+the SSH keys. Keep an offline copy of each key until then.
 
 ## 8. Development Profiles
 
@@ -122,11 +136,11 @@ Direnv is configured with an exact allowlist for the generated profile
 
 Recreate or restore these outside the repository:
 
-- SSH private keys and agent state.
+- SSH agent state.
 - GPG keys.
 - Browser profiles and login sessions.
 - Password stores and credentials.
 - Downloaded games, Flatpak application state, and other large user data.
-- Any project-specific secrets or `.env` files.
+- Project secrets live encrypted in each repository (`secrets/`), not here.
 
-Do not add these files to Git.
+Do not add plaintext versions of these files to Git.

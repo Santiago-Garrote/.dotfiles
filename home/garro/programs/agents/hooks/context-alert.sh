@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stop hook: warn once per session when context passes THRESHOLD tokens.
-THRESHOLD=${CONTEXT_ALERT_THRESHOLD:-150000}
+THRESHOLD=${CONTEXT_ALERT_THRESHOLD:-200000}
 
 input=$(cat)
 transcript=$(printf '%s' "$input" | grep -o '"transcript_path":"[^"]*"' | head -1 | sed 's/.*:"//;s/"$//')
