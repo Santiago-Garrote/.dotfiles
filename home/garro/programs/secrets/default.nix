@@ -1,6 +1,6 @@
 # Restores credentials from the encrypted files in ../../../../secrets.
 #
-# Every secret is encrypted to one master age key. `scripts/bootstrap` decrypts
+# Every secret is encrypted to one master age key. `just secrets-restore` decrypts
 # that key from secrets/master.key.age, protected by a passphrase, into
 # ~/.config/age/key.txt. This module then decrypts the rest into place.
 #
@@ -21,6 +21,11 @@ let
     "ssh-snippet-searcher-deploy" = ".ssh/snippet-searcher-deploy";
     "release-app.pem" = ".secrets/release-app.pem";
     "repo-templates-env" = ".config/repo-templates/env";
+    "ssh-config" = ".ssh/config";
+    "gh-hosts" = ".config/gh/hosts.yml";
+    "gh-personal-hosts" = ".config/gh-personal/hosts.yml";
+    "gh-faculty-hosts" = ".config/gh-faculty/hosts.yml";
+    "gradle-properties" = ".gradle/gradle.properties";
   };
 
   present = lib.filterAttrs (name: _: builtins.pathExists (secretsDir + "/${name}.age")) targets;

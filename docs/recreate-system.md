@@ -95,11 +95,11 @@ Cloning this repository over HTTPS needs no SSH key. After step 2 and before
 step 6, restore the master key:
 
 ```bash
-./scripts/bootstrap
+nix shell nixpkgs#just nixpkgs#age -c just secrets-restore
 ```
 
 It asks for the passphrase and writes `~/.config/age/key.txt` (mode 600). The next
-`nixos-rebuild switch` then decrypts the SSH private keys into `~/.ssh/` and the
+rebuild then decrypts the SSH private keys into `~/.ssh/` and the
 other credentials into place through the agenix Home Manager module, so
 `git clone` over SSH works afterwards. Each project decrypts its own
 `secrets/*.age` with `direnv allow`.
@@ -107,11 +107,11 @@ other credentials into place through the agenix Home Manager module, so
 First-time setup, on the current machine only:
 
 ```bash
-./scripts/bootstrap init                          # create key + passphrase
-./scripts/bootstrap add ssh-id_ed25519 ~/.ssh/id_ed25519
+just secrets-init                                  # create key + passphrase
+just secrets-add ssh-id_ed25519 ~/.ssh/id_ed25519
 ```
 
-The names `add` accepts are listed in `home/garro/programs/secrets/default.nix`.
+The names `secrets-add` accepts are listed in `home/garro/programs/secrets/default.nix`.
 A secret is only declared once its `.age` file exists. Add them one at a time
 and run a switch after the first, to confirm decryption works, before encrypting
 the SSH keys. Keep an offline copy of each key until then.
@@ -137,6 +137,8 @@ Direnv is configured with an exact allowlist for the generated profile
 Recreate or restore these outside the repository:
 
 - SSH agent state.
+- Live logins, which are account sign-ins and not files: Tailscale (`tailscale up`), Wi-Fi networks, `claude /login`, `az login`, Firefox, Signal, Discord and Steam.
+- Your repositories under `~/dev`: clone them by hand.
 - GPG keys.
 - Browser profiles and login sessions.
 - Password stores and credentials.

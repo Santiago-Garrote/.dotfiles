@@ -14,7 +14,7 @@ use_secrets() {
   watch_dir "$dir"
 
   if [[ ! -r $key ]]; then
-    log_status "secrets: no age key at $key, skipping (run ~/.dotfiles/scripts/bootstrap)"
+    log_status "secrets: no age key at $key, skipping (run 'just secrets-restore' in ~/.dotfiles)"
     return 0
   fi
 
